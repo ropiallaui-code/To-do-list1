@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functional To-Do App</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #065f46 0%, #064e3b 100%);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 20px; }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            width: 220px;
+            outline: none;
+        }
+
+        button {
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: none;
+            background-color: #fbbf24; /* Amber color for contrast */
+            color: #064e3b;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover { background-color: #f59e0b; }
+
+        #taskList {
+            width: 330px;
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: rgba(255, 255, 255, 0.1);
+            margin-bottom: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .delete-btn {
+            background: #ef4444;
+            color: white;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>To-Do-List App</h1>
+
+    <div class="input-group">
+        <input type="text" id="taskInput" placeholder="Type a task..." onkeydown="if(event.key==='Enter') addTask()">
+        <button onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <script>
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const list = document.getElementById('taskList');
+            
+            if (input.value.trim() === "") return;
+
+            // Create list item
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <span>${input.value}</span>
+                <button class="delete-btn" onclick="this.parentElement.remove()">Delete</button>
+            `;
+
+            list.appendChild(li);
+            input.value = ""; // Reset input
+        }
+    </script>
+</body>
+</html>
